@@ -1,0 +1,19 @@
+{
+  "name": "wildlife-whisper",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix packages/contracts && npm ci --prefix packages/trait-engine && npm ci --prefix apps/companion-chat-web",
+    "build:dependencies": "npm run build --prefix packages/contracts && npm run build --prefix packages/trait-engine",
+    "build": "npm run build:dependencies && npm run build --prefix apps/companion-chat-web",
+    "check": "npm run check --prefix packages/contracts && npm run check --prefix packages/trait-engine && npm run build:dependencies && npm run check --prefix apps/companion-chat-web",
+    "dev": "npm run build:dependencies && npm run dev --prefix apps/companion-chat-web",
+    "preview": "npm run build && npm run preview --prefix apps/companion-chat-web"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "typescript": "^7.0.2"
+  }
+}

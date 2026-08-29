@@ -1,0 +1,30 @@
+{
+  "environment": "STAGING",
+  "dynamoDbBillingMode": "PAY_PER_REQUEST",
+  "apiGateway": {
+    "sustainedRatePerSecond": 100,
+    "burstCapacity": 300
+  },
+  "chatLambda": {
+    "reservedConcurrency": 219,
+    "bundleCacheEnabled": true
+  },
+  "eventLambda": {
+    "reservedConcurrency": 125
+  },
+  "bedrock": {
+    "provisionedRequestsPerSecond": 44,
+    "quotaAlarmPercent": 80,
+    "deterministicFallbackEnabled": true
+  },
+  "cloudFront": {
+    "immutableBundleCacheSeconds": 31536000,
+    "activeManifestCacheSeconds": 60,
+    "compressionEnabled": true
+  },
+  "retry": {
+    "exponentialBackoff": true,
+    "fullJitter": true,
+    "maximumAttempts": 3
+  }
+}
